@@ -7,10 +7,10 @@ plugins {
 evaluationDependsOn(":core")
 val coreMain = project(":core").the<SourceSetContainer>()["main"]
 
-val modVersion: String = file("../stonecutter.properties.toml").readLines()
-    .first { it.startsWith("mod.version") }.substringAfter('"').substringBefore('"')
+val serverVersion: String = file("../stonecutter.properties.toml").readLines()
+    .first { it.startsWith("server.version") }.substringAfter('"').substringBefore('"')
 
-version = modVersion
+version = serverVersion
 group = "ru.wilyfox.lacmus"
 base.archivesName = "lacmus-server-paper"
 
@@ -35,8 +35,8 @@ tasks.withType<JavaCompile>().configureEach {
 }
 
 tasks.processResources {
-    inputs.property("version", modVersion)
-    filesMatching("plugin.yml") { expand("version" to modVersion) }
+    inputs.property("version", serverVersion)
+    filesMatching("plugin.yml") { expand("version" to serverVersion) }
 }
 
 tasks.jar {
