@@ -64,7 +64,7 @@ Lacmus times the game's requests and sends none.
   (`/tick rate`), it is shown too: `≈9.9 of 10`. **frozen** when the server froze its ticks,
   **late** when its next time is overdue, **paused** in a paused single-player game. Unknown
   during a stall: then the connection, not the server, decides what arrives.
-- **server** and **mspt**: only with the optional [server plugin](#server-plugin-optional). The
+- **server** and **mspt**: only with the optional [server companion](#server-companion-optional). The
   server's own count of ticks per second over the last 5 seconds, and how long its last 20 ticks
   took on average and at most: `server 20.0  mspt 2.6 ms (max 3.1 ms)`. These are the server's
   own numbers, shown next to the estimate, not instead of it.
@@ -72,7 +72,7 @@ Lacmus times the game's requests and sends none.
 A line that reports a problem on its side turns red: the client line when packets wait 250 ms or
 more or the client tick takes 50 ms or more, the connection line during a stall or a pause, the
 server line when the server falls below 90 % of its rate or its time is late, or, with the
-plugin, when its mean tick time reaches 90 % of the time one tick may take. **—** means the
+companion, when its mean tick time reaches 90 % of the time one tick may take. **—** means the
 value is unknown.
 
 ## Settings
@@ -100,18 +100,29 @@ Changes apply and save at once, in `config/lacmus.json`.
   newer for 26.3
 - Forge 62 or newer for 26.1.x, 65 or newer for 26.2, 66 or newer for 26.3
 
-Lacmus is a client-side mod: a server does not need it. The server plugin is optional.
+The HUD works on any server. Only the **server** and **mspt** readings need a server companion.
 
-## Server plugin (optional)
+## Server companion (optional)
 
-`lacmus-server-paper-1.1.0.jar` goes into the `plugins` folder of a Paper server, 26.1.2 or newer,
-or of a server built on Paper, such as Purpur. Once a second it sends a short report of its own
-tick rate and tick times to players who have Lacmus; others get nothing. It adds no commands and
-no settings, and stores nothing.
+Install one file on the server, then restart it. Players who want the readings need the usual
+Lacmus client mod (1.1.0 or newer).
 
-- Behind a Velocity proxy, put it on each server behind the proxy; the proxy needs nothing.
-- It does not run on Spigot, which has no way to time server ticks, or on Folia, which has no
-  single server tick rate. There Lacmus keeps showing its own estimate.
+| Server | File | Folder |
+| --- | --- | --- |
+| Dedicated Fabric server with Fabric Loader 0.19.3+ and Fabric API | `lacmus-server-fabric-<version>+<minecraft>.jar` | `mods/` |
+| Paper 26.1.2+ or a Paper fork such as Purpur | `lacmus-server-paper-<version>.jar` | `plugins/` |
+
+For Fabric, choose the file matching the server's Minecraft version. Use `+26.1.x` for 26.1,
+26.1.1 or 26.1.2, `+26.2` for 26.2 and `+26.3` for 26.3. The `lacmus-fabric-quilt` file is
+for the client. On a Velocity network, install the companion on each backend server and leave
+the proxy unchanged.
+
+About once a second, the companion sends the server's tick rate and tick times to players
+listening on the `lacmus:server` channel. Other players can join without Lacmus and receive
+no reports. The companion adds no commands or settings and saves no data.
+
+On servers without a companion, including Spigot and Folia, the HUD still estimates TPS
+from the packets it receives.
 
 ## Accuracy and cost
 

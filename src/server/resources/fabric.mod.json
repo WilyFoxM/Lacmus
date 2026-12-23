@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "lacmus_server",
+  "version": "${version}",
+  "name": "Lacmus Server",
+  "description": "Reports server tick rate and tick times to Lacmus clients.",
+  "authors": [
+    "WilyFox"
+  ],
+  "contact": {
+    "sources": "https://github.com/WilyFoxM/Lacmus",
+    "issues": "https://github.com/WilyFoxM/Lacmus/issues"
+  },
+  "license": "MIT",
+  "icon": "assets/lacmus/icon.png",
+  "environment": "server",
+  "entrypoints": {
+    "server": [
+      "ru.wilyfox.lacmus.fabric.LacmusFabricServer"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=${loader}",
+    "minecraft": "${minecraft}",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

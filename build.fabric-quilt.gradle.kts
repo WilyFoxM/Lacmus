@@ -72,3 +72,39 @@ tasks.named<Jar>("sourcesJar") {
     from(coreMain.allSource)
     from(rootProject.file("LICENSE")) { rename { "${it}_$modId" } }
 }
+
+// The dedicated server ships separately. Share only the wire payload with the HUD.
+val server by sourceSets.creating {
+    java.setSrcDirs(listOf(rootProject.file("src/server/java"), rootProject.file("src/main/java")))
+    java.include("**/LacmusFabricServer.java", "**/ServerReportPayload.java")
+    resources.setSrcDirs(listOf(rootProject.file("src/server/resources")))
+    compileClasspath = sourceSets.main.get().compileClasspath
+}
+
+tasks.named<ProcessResources>(server.processResourcesTaskName) {
+    val props = mapOf(
+        "version" to project.version.toString(),
+        "minecraft" to prop("mod.mc_compat"),
+        "loader" to prop("deps.fabric_loader"),
+    )
+    inputs.properties(props)
+    filesMatching("fabric.mod.json") { expand(props) }
+    from(rootProject.file("src/main/resources")) { include("assets/lacmus/icon.png") }
+}
+
+val serverJar by tasks.registering(Jar::class) {
+    archiveBaseName = "$modId-server-fabric"
+    from(server.output)
+    from(coreMain.output) { include("**/ServerReport.class", "**/ServerTickLog.class") }
+    from(rootProject.file("LICENSE")) { rename { "${it}_$modId" } }
+}
+
+val serverSourcesJar by tasks.registering(Jar::class) {
+    archiveBaseName = "$modId-server-fabric"
+    archiveClassifier = "sources"
+    from(server.allSource)
+    from(coreMain.allSource) { include("**/ServerReport.java", "**/ServerTickLog.java") }
+    from(rootProject.file("LICENSE")) { rename { "${it}_$modId" } }
+}
+
+tasks.assemble { dependsOn(serverJar, serverSourcesJar) }
