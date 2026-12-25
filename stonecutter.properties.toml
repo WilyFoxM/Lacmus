@@ -20,6 +20,9 @@ mod.pack_minor = "1"
 mod.mc_compat = "~26.1"
 deps.fabric_api = "0.155.3+26.1.2"
 
+[neoforge]
+mod.icon_key = "logoFile"
+
 [neoforge."26.1.2"]
 # Built against 26.1.2; the same jar runs on NeoForge 26.1.0.19-beta (26.1).
 mod.mc_compat = "[26.1, 26.2)"
@@ -90,6 +93,7 @@ deps.fabric_loader = "0.20.1"
 deps.fabric_api = "0.169.3+26.4"
 
 [neoforge."26.4"]
+mod.icon_key = "iconFile"
 mod.mc_compat = "[26.4]"
 deps.neoforge = "26.4.0.34-beta"
 deps.neoforge_min = "26.4.0.34-beta"

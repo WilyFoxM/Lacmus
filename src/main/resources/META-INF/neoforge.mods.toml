@@ -9,7 +9,7 @@ version = "${version}"
 displayName = "${name}"
 authors = "WilyFox"
 description = "A small network graph HUD."
-logoFile = "assets/lacmus/icon.png"
+${icon_key} = "assets/lacmus/icon.png"
 displayURL = "https://github.com/WilyFoxM/Lacmus"
 # Client-side only: a server does not need it, and its version does not matter.
 displayTest = "IGNORE_ALL_VERSION"

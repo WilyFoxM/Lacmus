@@ -54,6 +54,7 @@ tasks.processResources {
             "version" to version.toString(),
             "minecraft" to prop("mod.mc_compat"),
             "neoforge" to prop("deps.neoforge_min"),
+            "icon_key" to prop("mod.icon_key"),
         )
     inputs.properties(props)
     inputs.property("mixin_level", "JAVA_25")
