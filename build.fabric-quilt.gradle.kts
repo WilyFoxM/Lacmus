@@ -85,7 +85,7 @@ val server by sourceSets.creating {
 tasks.named<ProcessResources>(server.processResourcesTaskName) {
     val props = mapOf(
         "version" to serverVersion,
-        "minecraft" to prop("mod.mc_compat"),
+        "minecraft" to prop("server.mc_compat"),
         "loader" to prop("deps.fabric_loader"),
     )
     inputs.properties(props)
