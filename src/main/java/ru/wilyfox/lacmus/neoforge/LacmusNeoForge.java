@@ -8,13 +8,12 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import ru.wilyfox.lacmus.Lacmus;
 import ru.wilyfox.lacmus.LacmusClient;
+import ru.wilyfox.lacmus.neoforge.compat.HudRegistration;
 import ru.wilyfox.lacmus.net.ServerReportPayload;
 
 /** NeoForge adapter: wires loader events to the loader-neutral code. */
@@ -30,13 +29,7 @@ public final class LacmusNeoForge {
           event.register(LacmusClient.OPEN_KEY);
           event.register(LacmusClient.TOGGLE_KEY);
         });
-    modBus.addListener(
-        RegisterGuiLayersEvent.class,
-        event ->
-            event.registerBelow(
-                VanillaGuiLayers.CHAT,
-                LacmusClient.HUD_ID,
-                (graphics, deltaTracker) -> LacmusClient.extractHud(graphics)));
+    HudRegistration.register(modBus);
 
     // Optional: servers without the Lacmus plugin never send it.
     modBus.addListener(
