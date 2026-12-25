@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/WilyFoxM/Lacmus/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/WilyFoxM/Lacmus/build.yml?branch=main&label=build&labelColor=272727" alt="Build"></a>
-  <img src="https://img.shields.io/badge/Minecraft-26.1%20%7C%2026.2%20%7C%2026.3%20%7C%2026.4-d1495b?labelColor=272727" alt="Minecraft 26.1 | 26.2 | 26.3 | 26.4">
+  <img src="https://img.shields.io/badge/Minecraft-26.1%20%7C%2026.2%20%7C%2026.3%20%7C%2026.4%20%7C%2026.4.1-d1495b?labelColor=272727" alt="Minecraft 26.1 | 26.2 | 26.3 | 26.4 | 26.4.1">
   <img src="https://img.shields.io/badge/loader-Fabric%20%7C%20Quilt%20%7C%20NeoForge%20%7C%20Forge-d1495b?labelColor=272727" alt="Fabric | Quilt | NeoForge | Forge">
   <img src="https://img.shields.io/badge/Java-25-d1495b?labelColor=272727" alt="Java 25">
   <img src="https://img.shields.io/badge/license-MIT-d1495b?labelColor=272727" alt="MIT">
@@ -93,12 +93,13 @@ Changes apply and save at once, in `config/lacmus.json`.
 
 ## Requirements
 
-- Minecraft 26.1, 26.2, 26.3 or 26.4, and Java 25. The 26.1.x file covers
-  26.1, 26.1.1 and 26.1.2. Release 1.2.0 targets 26.4 only. Use 1.1.0 for earlier versions.
-- Fabric Loader 0.20.1+ for 26.4 or 0.19.3+ for earlier versions, or Quilt Loader. Both require Fabric API.
+- Minecraft 26.1, 26.2, 26.3, 26.4 or 26.4.1, and Java 25. The 26.1.x file covers
+  26.1, 26.1.1 and 26.1.2. The `+26.4` client builds in 1.2.1 cover 26.4 and 26.4.1.
+  Release 1.2.0 supports 26.4 only. Use 1.1.0 for earlier versions.
+- Fabric Loader 0.20.1+ for 26.4 and 26.4.1 or 0.19.3+ for earlier versions, or Quilt Loader. Both require Fabric API.
 - NeoForge 26.1.0.19-beta or newer for 26.1.x, 26.2.0.93 or newer for 26.2, 26.3.0.103 or
-  newer for 26.3, 26.4.0.34-beta or newer for 26.4
-- Forge 62 or newer for 26.1.x, 65 or newer for 26.2, 66 or newer for 26.3, 67 for 26.4
+  newer for 26.3, 26.4.0.34-beta or newer for 26.4, or a 26.4.1 build for 26.4.1
+- Forge 62 or newer for 26.1.x, 65 or newer for 26.2, 66 or newer for 26.3, 67 for 26.4, 68 for 26.4.1
 
 The HUD works on any server. Only the **server** and **mspt** readings need a server companion.
 
