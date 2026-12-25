@@ -16,6 +16,7 @@ import net.minecraftforge.fml.loading.FMLPaths;
 import net.minecraftforge.network.ChannelBuilder;
 import ru.wilyfox.lacmus.Lacmus;
 import ru.wilyfox.lacmus.LacmusClient;
+import ru.wilyfox.lacmus.compat.HudLayer;
 import ru.wilyfox.lacmus.core.ServerReport;
 
 /**
@@ -38,12 +39,7 @@ public final class LacmusForge {
           event.register(LacmusClient.TOGGLE_KEY);
         });
     AddGuiOverlayLayersEvent.BUS.addListener(
-        event ->
-            event
-                .getLayeredDraw()
-                .add(
-                    LacmusClient.HUD_ID,
-                    (graphics, deltaTracker) -> LacmusClient.extractHud(graphics)));
+        event -> event.getLayeredDraw().add(LacmusClient.HUD_ID, HudLayer::extract));
 
     ClientPlayerNetworkEvent.LoggingIn.BUS.addListener(
         event -> LacmusClient.onJoin(event.getConnection()));

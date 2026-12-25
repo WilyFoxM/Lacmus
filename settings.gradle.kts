@@ -9,7 +9,7 @@ pluginManagement {
     }
     plugins {
         // Fabric Loom for Minecraft 26.x: official names, no remapping.
-        id("net.fabricmc.fabric-loom") version "1.17.21"
+        id("net.fabricmc.fabric-loom") version "1.19.7"
         // NeoForge's ModDevGradle.
         id("net.neoforged.moddev") version "2.0.148"
         // Forge's ForgeGradle 7.
@@ -34,6 +34,7 @@ stonecutter {
         match("26.1.2", "fabric-quilt", "neoforge", "forge")
         match("26.2", "fabric-quilt", "neoforge", "forge")
         match("26.3", "fabric-quilt", "neoforge", "forge")
+        match("26.4", "fabric-quilt", "neoforge", "forge")
         vcsVersion = "26.2-fabric-quilt"
     }
 }

@@ -12,6 +12,7 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.KeyMapping;
 import ru.wilyfox.lacmus.Lacmus;
 import ru.wilyfox.lacmus.LacmusClient;
+import ru.wilyfox.lacmus.compat.HudLayer;
 import ru.wilyfox.lacmus.net.ServerReportPayload;
 
 /** Fabric adapter: wires loader events to the loader-neutral code. */
@@ -38,8 +39,6 @@ public final class LacmusFabric implements ClientModInitializer {
         ServerReportPayload.TYPE,
         (payload, context) -> LacmusClient.onServerReport(payload.data()));
     HudElementRegistry.attachElementBefore(
-        VanillaHudElements.CHAT,
-        LacmusClient.HUD_ID,
-        (graphics, deltaTracker) -> LacmusClient.extractHud(graphics));
+        VanillaHudElements.CHAT, LacmusClient.HUD_ID, HudLayer::extract);
   }
 }

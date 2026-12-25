@@ -40,7 +40,7 @@ val javaSources = fileTree(rootDir) {
     include("src/**/*.java", "core/src/**/*.java", "server-paper/src/**/*.java")
     // Version seams hold Stonecutter conditions (`//? if`), which google-java-format would turn
     // into plain comments (`// ? if`).
-    exclude("src/main/java/ru/wilyfox/lacmus/compat/**")
+    exclude("src/main/java/ru/wilyfox/lacmus/**/compat/**")
 }
 
 fun registerFormat(name: String, description: String, vararg mode: String) =
