@@ -94,7 +94,7 @@ Changes apply and save at once, in `config/lacmus.json`.
 ## Requirements
 
 - Minecraft 26.1, 26.2, 26.3, 26.4 or 26.4.1, and Java 25. The 26.1.x file covers
-  26.1, 26.1.1 and 26.1.2. The current `+26.4` client builds cover 26.4 and 26.4.1.
+  26.1, 26.1.1 and 26.1.2. The `+26.4` client builds in 1.2.1 cover 26.4 and 26.4.1.
   Release 1.2.0 supports 26.4 only. Use 1.1.0 for earlier versions.
 - Fabric Loader 0.20.1+ for 26.4 and 26.4.1 or 0.19.3+ for earlier versions, or Quilt Loader. Both require Fabric API.
 - NeoForge 26.1.0.19-beta or newer for 26.1.x, 26.2.0.93 or newer for 26.2, 26.3.0.103 or
